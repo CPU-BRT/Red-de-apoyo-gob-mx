@@ -112,7 +112,6 @@
         var loginView = document.getElementById('admin-login-view');
         var panelView = document.getElementById('admin-panel-view');
         var dailyPass = document.getElementById('admin-daily-password');
-        var resetLabel = document.getElementById('admin-reset-time');
         var adminToken = getStoredToken(ADMIN_TOKEN_KEY);
 
         if (!modal) return;
@@ -127,7 +126,6 @@
             if (loginView) loginView.style.display = 'none';
             if (panelView) panelView.style.display = 'block';
             if (dailyPass) dailyPass.textContent = data.password || '--------';
-            if (resetLabel) resetLabel.textContent = data.expiresAt || '';
         }
 
         if (!adminToken) {

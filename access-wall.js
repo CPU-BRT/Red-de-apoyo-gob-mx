@@ -126,6 +126,12 @@
             if (loginView) loginView.style.display = 'none';
             if (panelView) panelView.style.display = 'block';
             if (dailyPass) dailyPass.textContent = data.password || '--------';
+            var resetInfo = document.getElementById('admin-reset-info');
+            if (resetInfo) {
+                resetInfo.textContent = data.nextReset
+                    ? 'La clave se renueva a las 00:00 (hora Ciudad de México). Próximo cambio: ' + data.nextReset + '.'
+                    : 'La clave se renueva cada 24 horas (medianoche, hora Ciudad de México).';
+            }
         }
 
         if (!adminToken) {

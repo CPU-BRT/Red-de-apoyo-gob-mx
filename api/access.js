@@ -1,8 +1,8 @@
 const {
-  getAccessPassword,
+  generateDailyPassword,
   signPayload,
   verifySignedToken,
-  safeCompareAccessPassword,
+  safeComparePassword,
   setCors,
   delay
 } = require('../lib/security');
@@ -28,10 +28,10 @@ module.exports = async function handler(req, res) {
     }
 
     if (action === 'validate') {
-      const expected = getAccessPassword();
+      const expected = generateDailyPassword();
       const input = body.password;
 
-      if (safeCompareAccessPassword(input, expected)) {
+      if (safeComparePassword(input, expected)) {
         return res.status(200).json({
           valid: true,
           token: signPayload('access')
